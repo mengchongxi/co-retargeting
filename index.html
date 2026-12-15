@@ -7,9 +7,9 @@
   <meta name="description" content="See how a modular robot learns what to build and how to move from demonstrations by robots with different bodies. Research by Chongxi Meng and colleagues.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="demos.js" defer></script>
-  <script src="project.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=50">
+  <script src="demos.js?v=50" defer></script>
+  <script src="project.js?v=50" defer></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,7 +27,7 @@
 <header>
   <nav class="wrap" aria-label="Page">
     <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Co-Retargeting</a>
-    <div class="navlinks"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+    <div class="navlinks"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a><a href="#acknowledgments">Credits</a></div>
     <a class="preprint" href="https://arxiv.org/abs/2612.08684" target="_blank" rel="noopener">arXiv<span> 2612.08684</span><svg><use href="#external"/></svg></a>
   </nav>
 </header>
@@ -81,7 +81,7 @@
     </div>
     <div class="pickHead">
       <h3 id="pickTitle">Choose a demo</h3>
-      <span id="demoCount"></span>
+      <span class="sourceLink"><span id="demoCount"></span><a href="#acknowledgments">Data sources</a></span>
     </div>
     <div id="strip" role="group" aria-labelledby="pickTitle" aria-describedby="demoCount"></div>
     <noscript>Enable JavaScript to view the paired demonstrations.</noscript>
@@ -123,6 +123,50 @@
   primaryClass = {cs.RO},
   url = {https://arxiv.org/abs/2612.08684}
 }</code></pre>
+  </section>
+  <section class="wrap section" id="acknowledgments" aria-labelledby="creditsTitle">
+    <h2 id="creditsTitle">Acknowledgments</h2>
+    <p class="intro">We thank the researchers, motion capture performers and robot operators who shared the data, models and control policies behind these 50 demonstrations.</p>
+    <div class="creditGrid">
+      <article>
+        <h3>Humanoid motion</h3>
+        <p>We used Unitree G1 motions from <a href="https://botworld.enkeebot.com/asset/94201b8e-0cba-4bfb-86d0-95f1a5c3f291">Instinct ACP</a>, including clips labeled <a href="https://huggingface.co/datasets/bones-studio/seed">BONES-SEED</a> and AME2. For the box carry, we used the G1 motion that <a href="https://huggingface.co/datasets/omniretarget/OmniRetarget_Dataset">OmniRetarget</a> derived from <a href="https://lijiaman.github.io/projects/omomo/">OMOMO</a>.</p>
+      </article>
+      <article>
+        <h3>Mobile manipulation</h3>
+        <p>We replayed kitchen demonstrations from the <a href="https://robocasa.ai/">RoboCasa365</a> team and household tasks from the <a href="https://huggingface.co/datasets/behavior-1k/2025-challenge-rawdata">BEHAVIOR-1K 2025 Challenge</a>. <a href="https://huggingface.co/datasets/InternRobotics/EBench-Assets">EBench</a> provided the checkout motion. The door task uses <a href="https://doi.org/10.5061/dryad.vq83bk3zp">Jean-Pierre Sleiman’s ANYmal trajectories</a>.</p>
+      </article>
+      <article>
+        <h3>Legged locomotion</h3>
+        <p>We planned jumps with motion data from <a href="https://github.com/NJU-RLC/quadrupedal-agility">NJU-RLC</a> and ran our terrain courses with policies from <a href="https://github.com/limxdynamics/tron1-rl-deploy-python">LimX TRON1</a>, <a href="https://github.com/Albusgive/go2w_sim2sim">Go2W Sim2Sim</a>, <a href="https://github.com/fan-ziqi/rl_sar">RL-SAR</a> and <a href="https://github.com/MarcDcls/mjlab_upkie">mjlab_upkie</a>.</p>
+      </article>
+      <article>
+        <h3>Flight</h3>
+        <p>We planned new routes using forest point clouds and odometry from <a href="https://zenodo.org/records/5517791">Learning High-Speed Flight in the Wild</a> (Loquercio et al., UZH Agile Autonomy, 2021). For the river valley and cliff flights, we cropped and shifted the forest and added terrain.</p>
+      </article>
+    </div>
+    <p class="creditNote">The RoboCasa365 and UZH data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We rendered the comparisons in simulation and adjusted playback speeds where indicated.</p>
+    <details id="sourceIndex">
+      <summary>Browse demos by source</summary>
+      <p>Demos 40 and 49 each combine two recordings. Select a number to play the comparison.</p>
+      <dl>
+        <div><dt>Instinct ACP</dt><dd>03 14 17 23 35 39 46</dd></div>
+        <div><dt>Instinct ACP · BONES-SEED</dt><dd>01 13 20 26 37 42 45 49 50</dd></div>
+        <div><dt>Instinct ACP · AME2</dt><dd>07 48</dd></div>
+        <div><dt>OMOMO via OmniRetarget</dt><dd>15</dd></div>
+        <div><dt>RoboCasa365</dt><dd>04 21 29 36 38 43</dd></div>
+        <div><dt>BEHAVIOR-1K</dt><dd>09 47</dd></div>
+        <div><dt>EBench</dt><dd>41</dd></div>
+        <div><dt>ETH Zürich · ANYmal</dt><dd>24</dd></div>
+        <div><dt>NJU-RLC · Quadrupedal Agility</dt><dd>05 34</dd></div>
+        <div><dt>LimX TRON1</dt><dd>08 16 30 32 40</dd></div>
+        <div><dt>Go2W Sim2Sim</dt><dd>06 11 12 27 33 44</dd></div>
+        <div><dt>RL-SAR · Go2W</dt><dd>19</dd></div>
+        <div><dt>mjlab_upkie</dt><dd>28</dd></div>
+        <div><dt>UZH Agile Autonomy</dt><dd>10 18 31</dd></div>
+        <div><dt>Project benchmark · Go2, G1 and PR2</dt><dd>02 22 25</dd></div>
+      </dl>
+    </details>
   </section>
 </main>
 <footer class="wrap"><a href="https://mengchongxi.github.io/">Chongxi Meng <svg><use href="#external"/></svg></a><a href="#top">Back to top ↑</a></footer>

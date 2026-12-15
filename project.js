@@ -139,6 +139,9 @@
   function choose(i, manual=false) {
     const item = slots[i];
     if (!item) return;
+    if (manual && linkedDemo() === active && active !== i) {
+      history.replaceState(null, '', '#demo-' + two(i+1));
+    }
     active = i;
     $('demoName').textContent = item.title;
     $('source').textContent = item.source;
@@ -212,7 +215,42 @@
   });
   document.addEventListener('visibilitychange', playback);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; playback(); }).observe(player);
-  choose(active);
+  // Keep the source index legible without JavaScript and give each demo a shareable link.
+  document.querySelectorAll('#sourceIndex dd').forEach(row => {
+    const numbers = row.textContent.trim().split(/\s+/);
+    row.replaceChildren(...numbers.map(number => {
+      const item = slots[Number(number) - 1];
+      if (!item) return number;
+      const link = document.createElement('a');
+      link.href = '#demo-' + number;
+      link.textContent = number;
+      link.title = item.title;
+      link.setAttribute('aria-label', 'Play demo ' + number + ' · ' + item.title);
+      return link;
+    }));
+  });
+
+  function linkedDemo() {
+    const match = /^#demo-(\d{2})$/.exec(location.hash);
+    return match ? Number(match[1]) - 1 : -1;
+  }
+  function followDemoLink() {
+    const i = linkedDemo();
+    if (!slots[i]) return;
+    choose(i, true);
+    $('toggle').focus({preventScroll:true});
+  }
+  window.addEventListener('hashchange', followDemoLink);
+  $('sourceIndex').addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (a && a.hash === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      e.preventDefault();
+      followDemoLink();
+    }
+  });
+  const first = linkedDemo();
+  choose(slots[first] ? first : active);
+  if (slots[first]) requestAnimationFrame(revealPlayer);
 
   $('copyBib').onclick = async () => {
     const caption = $('copyBib').querySelector('span');

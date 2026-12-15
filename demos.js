@@ -187,7 +187,16 @@ window.projectDemos = [
     right: 'assets/motion/22-walk-right.mp4',
     poster: 'assets/motion/22-walk.webp'
   }, // 22
-  null, // 23
+  {
+    title: 'Climbing a ladder', source: 'Unitree G1', target: '61 modules',
+    description: 'The G1 is still climbing when the demonstration ends. In an extended simulation, Cube climbs from the ground and plants all four claws on a 1.35 m platform.',
+    reference: 'c966899e7f31/acp_rss_3/acp-9ca93997ee5016a0',
+    cubeReference: 'RSS 3-18 / platform fast',
+    encodedSpeed: {source: 3.06 / 20, cube: 42.453 / 20},
+    left: 'assets/motion/23-ladder-left.mp4',
+    right: 'assets/motion/23-ladder-right.mp4',
+    poster: 'assets/motion/23-ladder.webp'
+  }, // 23
   {
     title: 'A spring-loaded door', source: 'ANYmal D + DynaArm', shortSource: 'ANYmal D', target: '34 modules',
     description: 'ANYmal D uses a DynaArm to push the door open. Cube presses the handle with a rounded tip, walks through and lets the door swing shut.',
