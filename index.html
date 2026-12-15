@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Co-Retargeting Body and Motion for Modular Robots from Cross-Morphology Demonstrations</title>
+  <meta name="description" content="See how a modular robot learns what to build and how to move from demonstrations by robots with different bodies. Research by Chongxi Meng and colleagues.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="demos.js" defer></script>
+  <script src="project.js" defer></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14H5V2h1ZM13 2v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="braces" viewBox="0 0 24 24"><path d="M9 3C4 3 9 12 3 12c6 0 1 9 6 9M15 3c5 0 0 9 6 9-6 0-1 9-6 9"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></symbol>
+</svg>
+<a class="skip" href="#demos">Skip to demonstrations</a>
+<header>
+  <nav class="wrap" aria-label="Page">
+    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">Co-Retargeting</a>
+    <div class="navlinks"><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></div>
+    <a class="preprint" href="https://arxiv.org/abs/2612.08684" target="_blank" rel="noopener">arXiv<span> 2612.08684</span><svg><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <h1 id="title"><span><em>Co-Retargeting</em> Body and Motion for Modular Robots</span> <span>from <span class="compound">Cross-Morphology</span> Demonstrations</span></h1>
+    <div class="authors">
+      <span><a href="https://mengchongxi.github.io/" target="_blank" rel="noopener">Chongxi Meng</a><sup>1</sup></span>
+      <span>Da Zhao<sup>2</sup></span><span>Liang Shan<sup>1</sup></span><span>Yifei Zhao<sup>1</sup></span><span>Minghao Zeng<sup>1</sup></span>
+      <span>Qingkai Yang<sup>3</sup></span><span>Tin Lun Lam<sup>4</sup></span><span><a href="mailto:wangzhipeng@tongji.edu.cn">Zhipeng Wang</a><sup>1,*</sup></span><span>Bin He<sup>1</sup></span>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup> Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University</span>
+      <span><sup>2</sup> The Chinese University of Hong Kong</span>
+      <span><sup>3</sup> Beijing Institute of Technology</span>
+      <span><sup>4</sup> The Chinese University of Hong Kong, Shenzhen</span>
+      <span><sup>*</sup> Corresponding author</span>
+    </div>
+    <div class="links">
+      <a class="pill primary" href="https://arxiv.org/pdf/2612.08684" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper <span>PDF</span></a>
+      <a class="pill" href="#citation"><svg><use href="#braces"/></svg>BibTeX</a>
+    </div>
+  </section>
+
+  <section class="wrap showcase" id="demos" aria-label="Cross-morphology demonstrations">
+    <div id="player" aria-label="Paired replay">
+      <div id="screen">
+        <video id="clip" muted playsinline loop preload="none" aria-label="Original demonstration"></video>
+        <video id="cubeClip" muted playsinline preload="none" aria-label="Cube simulation"></video>
+        <img id="poster" alt="" width="1248" height="520">
+        <div class="divider"></div>
+        <div class="label left"><i></i><b id="source"></b><span>Demonstration</span><small id="sourceRate">1×</small></div>
+        <div class="label right"><i></i><b>Cube</b><span id="target"></span><small id="cubeRate">1×</small></div>
+        <button id="bigPlay" aria-label="Play demonstration" hidden><svg><use href="#play"/></svg></button>
+        <p id="clipError" role="status" hidden>This clip is unavailable. Select another demonstration.</p>
+      </div>
+      <div class="controls">
+        <button id="toggle" aria-label="Play" title="Play or pause"><svg><use href="#play"/></svg></button>
+        <span id="now">0:00</span><input type="range" aria-label="Seek" id="seek" min="0" max="1" step="any" value="0"><span id="end">0:00</span>
+        <label class="speed">Cube <select id="rate" title="Change Cube speed only." aria-label="Cube playback speed"><option value="1">1×</option></select></label>
+        <button id="full" title="Fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div class="caption">
+      <div aria-live="polite"><div class="demoTitle"><h2 id="demoName"></h2></div><p id="description"></p></div>
+      <div class="switch">
+        <button class="square" id="previous" aria-label="Previous demonstration"><svg><use href="#prev"/></svg></button>
+        <span id="position"></span>
+        <button class="square" id="nextDemo" aria-label="Next demonstration"><svg><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div class="pickHead">
+      <h3 id="pickTitle">Choose a demo</h3>
+      <span id="demoCount"></span>
+    </div>
+    <div id="strip" role="group" aria-labelledby="pickTitle" aria-describedby="demoCount"></div>
+    <noscript>Enable JavaScript to view the paired demonstrations.</noscript>
+  </section>
+
+  <section class="wrap section" id="method">
+    <div class="eyebrow">Method</div>
+    <h2>How does a demonstration shape the robot?</h2>
+    <p class="intro">To climb a box, a robot needs to reach the edge, take its weight on the front feet and bring the hind feet up. Those contacts tell the agent which modules to connect and how to move them. It revises the body and the motion together.</p>
+    <div class="sequence">
+      <article><img loading="lazy" src="assets/figures/reference.webp" width="680" height="446" alt="A Unitree Go2 placing its front feet on a box, with support contacts highlighted.">
+        <h3>Read the contacts</h3><p>The agent identifies when and where the demonstrator needs support. It chooses a starting body and plans a reference motion.</p></article>
+      <article><img loading="lazy" src="assets/figures/ports.svg" width="680" height="446" alt="The port graph of the climbing robot, with blocks in green and joints in orange.">
+        <h3>Connect the modules</h3><p>A port graph specifies which faces connect and at what angle. A builder turns those connections into a robot model for simulation.</p></article>
+      <article><img loading="lazy" src="assets/figures/modular.webp" width="680" height="446" alt="A modular quadruped climbing the same box in simulation.">
+        <h3>Test the motion</h3><p>A shared whole-body controller, DIAL-WBC, tracks the motion in MuJoCo. Contact errors and joint loads guide the next revision.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="results">
+    <div class="eyebrow">Simulation results</div>
+    <h2>When do the connections need to change?</h2>
+    <div class="scenarios">
+      <article><img loading="lazy" src="assets/figures/fixed.webp" width="1200" height="414" alt="One modular robot climbing the stairs, then picking up and carrying a box.">
+        <h3>One body for two skills</h3><p>A stair-climbing chassis and two arms share a single 42-module body. It climbs the stairs and then carries the box under a 20 N·m joint limit.</p></article>
+      <article><img loading="lazy" src="assets/figures/reassembly.webp" width="1200" height="454" alt="A narrow robot clears a doorway and is reassembled into a wider body before climbing the stairs.">
+        <h3>Two bodies from the same 42 modules</h3><p>The wide chassis cannot pass through the doorway. A narrow body pushes the door open and stops on the other side. An external assembler reconnects the modules for the stairs and the carry.</p></article>
+    </div>
+  </section>
+  <section class="wrap section" id="citation">
+    <div class="experimentHead"><h2>BibTeX</h2><button class="pill" id="copyBib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy citation</span></button></div>
+    <pre tabindex="0"><code id="bib">@misc{meng2026coretargeting,
+  title = {Co-Retargeting Body and Motion for Modular Robots from Cross-Morphology Demonstrations},
+  author = {Meng, Chongxi and Zhao, Da and Shan, Liang and Zhao, Yifei and Zeng, Minghao
+            and Yang, Qingkai and Lam, Tin Lun and Wang, Zhipeng and He, Bin},
+  year = {2026},
+  eprint = {2612.08684},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.08684}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap"><a href="https://mengchongxi.github.io/">Chongxi Meng <svg><use href="#external"/></svg></a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
