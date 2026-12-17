@@ -45,8 +45,26 @@
     });
     return el;
   }
-  strip.replaceChildren(...slots.map(tile));
+  strip.prepend(...slots.map(tile));
   const buttons = strip.querySelectorAll('[data-slot]');
+  // This film has its own timeline, separate from the 50 paired demonstrations.
+  const ascentLink = $('box-ascent'), ascentDialog = $('ascentDialog');
+  const film = ascentDialog.querySelector('video');
+  ascentLink.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !ascentDialog.showModal) return;
+    event.preventDefault();
+    ascentDialog.showModal();
+    playback();
+    if (!film.src) film.src = ascentLink.href;
+    film.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
+  });
+  ascentDialog.addEventListener('click', event => {
+    if (event.target === ascentDialog) ascentDialog.close();
+  });
+  ascentDialog.addEventListener('close', () => {
+    film.pause();
+    playback();
+  });
   // Keep the left video as the clock. Display rates relative to the original
   // recordings, including any speed change already encoded in a short edit.
   const multiplier = n => Math.round(n * 100 + 1e-8) / 100 + '×';
@@ -85,7 +103,7 @@
     playState();
   }
   function playback() {
-    if (wantsPlay && visible && !document.hidden && $('clipError').hidden) {
+    if (wantsPlay && visible && !document.hidden && !ascentDialog.open && $('clipError').hidden) {
       // Don't lose the opening movement while one side is still loading.
       if (!poster.hidden) {
         clip.preload = cube.preload = 'auto';
@@ -208,6 +226,7 @@
     catch { player.classList.add('expanded'); }
   };
   document.addEventListener('keydown', e => {
+    if (ascentDialog.open) return;
     if (e.key === 'Escape') player.classList.remove('expanded');
     if (!visible || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('select,input,button,a,pre')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }

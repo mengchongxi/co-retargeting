@@ -7,9 +7,9 @@
   <meta name="description" content="See how a modular robot learns what to build and how to move from demonstrations by robots with different bodies. Research by Chongxi Meng and colleagues.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=50-42">
+  <link rel="stylesheet" href="style.css?v=50-ascent">
   <script src="demos.js?v=50" defer></script>
-  <script src="project.js?v=50" defer></script>
+  <script src="project.js?v=50-ascent" defer></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -84,7 +84,22 @@
       <h3 id="pickTitle">Choose a demo</h3>
       <span class="sourceLink"><span id="demoCount"></span><a href="#acknowledgments">Data sources</a></span>
     </div>
-    <div id="strip" role="group" aria-labelledby="pickTitle" aria-describedby="demoCount"></div>
+    <div id="strip" role="group" aria-labelledby="pickTitle" aria-describedby="demoCount">
+      <a id="box-ascent" href="assets/motion/box-assisted-ascent.mp4" aria-haspopup="dialog" aria-controls="ascentDialog">
+        <span class="thumb">
+          <img loading="lazy" src="assets/motion/box-assisted-ascent.webp" width="844" height="534" alt="">
+          <span class="playBadge"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </span>
+        <span class="tileText"><small>Cube · 0:49</small><b>Box-assisted ascent</b></span>
+      </a>
+    </div>
+    <dialog id="ascentDialog" aria-labelledby="ascentTitle">
+      <form method="dialog">
+        <h3 id="ascentTitle">Box-assisted ascent</h3>
+        <button type="submit" class="square" aria-label="Close video" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </form>
+      <video controls playsinline preload="none" width="2560" height="1440" aria-label="Cube robots move a box, reconfigure and climb onto a platform"></video>
+    </dialog>
     <noscript>Enable JavaScript to view the paired demonstrations.</noscript>
   </section>
 
